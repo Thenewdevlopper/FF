@@ -1,0 +1,23 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.1s
+  Running TypeScript ...
+
+Failed to compile.
+
+./components/ui/resizable.tsx:10:51
+Type error: Property 'PanelGroup' does not exist on type 'typeof import("C:/Users/pc gold/Desktop/Hobbies/FF/frontend/node_modules/react-resizable-panels/dist/react-resizable-panels")'.
+
+[0m [90m  8 |[39m   className[33m,[39m
+ [90m  9 |[39m   [33m...[39mprops
+[31m[1m>[22m[39m[90m 10 |[39m }[33m:[39m [33mReact[39m[33m.[39m[33mComponentProps[39m[33m<[39m[36mtypeof[39m [33mResizablePrimitive[39m[33m.[39m[33mPanelGroup[39m[33m>[39m) {
+ [90m    |[39m                                                   [31m[1m^[22m[39m
+ [90m 11 |[39m   [36mreturn[39m (
+ [90m 12 |[39m     [33m<[39m[33mResizablePrimitive[39m[33m.[39m[33mPanelGroup[39m
+ [90m 13 |[39m       data[33m-[39mslot[33m=[39m[32m"resizable-panel-group"[39m[0m
+Next.js build worker exited with code: 1 and signal: null
