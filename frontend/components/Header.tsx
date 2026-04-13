@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -26,19 +27,19 @@ export default function Header() {
             <span className="block group-hover:-translate-y-full transition-transform duration-300">Home</span>
             <span className="block absolute top-full left-0 group-hover:translate-y-[-100%] transition-transform duration-300">Home</span>
           </a>
-          <a href="#tools" className="relative overflow-hidden h-6 group">
+          <a href="/tools" className="relative overflow-hidden h-6 group">
             <span className="block group-hover:-translate-y-full transition-transform duration-300">Tools</span>
             <span className="block absolute top-full left-0 group-hover:translate-y-[-100%] transition-transform duration-300">Tools</span>
           </a>
-          <a href="#blog" className="relative overflow-hidden h-6 group">
+          <a href="/blog" className="relative overflow-hidden h-6 group">
             <span className="block group-hover:-translate-y-full transition-transform duration-300">Blog</span>
             <span className="block absolute top-full left-0 group-hover:translate-y-[-100%] transition-transform duration-300">Blog</span>
           </a>
-          <a href="#deals" className="relative overflow-hidden h-6 group">
+          <a href="/deals" className="relative overflow-hidden h-6 group">
             <span className="block group-hover:-translate-y-full transition-transform duration-300">Deals</span>
             <span className="block absolute top-full left-0 group-hover:translate-y-[-100%] transition-transform duration-300">Deals</span>
           </a>
-          <a href="#best" className="relative overflow-hidden h-6 group">
+          <a href="/best-tools" className="relative overflow-hidden h-6 group">
             <span className="block group-hover:-translate-y-full transition-transform duration-300">Best Tools</span>
             <span className="block absolute top-full left-0 group-hover:translate-y-[-100%] transition-transform duration-300">Best Tools</span>
           </a>
@@ -46,12 +47,16 @@ export default function Header() {
 
         {/* Desktop Buttons */}
         <div className="hidden ml-14 md:flex items-center gap-4">
-          <button className="border border-slate-600 hover:bg-slate-800 px-4 py-2 rounded-full text-sm font-medium transition">
-            Contact
-          </button>
-          <button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-purple-500/30">
-            Get Started
-          </button>
+          <Link href="/contact">
+            <button className="border border-slate-600 hover:bg-slate-800 px-4 py-2 rounded-full text-sm font-medium transition">
+              Contact
+            </button>
+          </Link>
+          <Link href="/blog">
+            <button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-purple-500/30">
+              Get Started
+            </button>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -67,16 +72,19 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-20 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-white/10 flex flex-col items-center gap-4 py-4">
           <a href="/" className="hover:text-purple-400 transition">Home</a>
-          <a href="#tools" className="hover:text-purple-400 transition">Tools</a>
-          <a href="#blog" className="hover:text-purple-400 transition">Blog</a>
-          <a href="#deals" className="hover:text-purple-400 transition">Deals</a>
-          <a href="#best" className="hover:text-purple-400 transition">Best Tools</a>
-          <button className="border border-slate-600 hover:bg-slate-800 px-4 py-2 rounded-full text-sm font-medium transition">
-            Contact
-          </button>
-          <button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm font-medium transition">
-            Get Started
-          </button>
+          <a href="/tools" className="hover:text-purple-400 transition">Tools</a>
+          <a href="/blog" className="hover:text-purple-400 transition">Blog</a>
+          <a href="/best-tools" className="hover:text-purple-400 transition">Best Tools</a>
+          <Link href="/contact">
+            <button className="border border-slate-600 hover:bg-slate-800 px-4 py-2 rounded-full text-sm font-medium transition">
+              Contact
+            </button>
+          </Link>
+          <Link href="/blog">
+            <button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm font-medium transition">
+              Get Started
+            </button>
+          </Link>
         </div>
       )}
     </header>

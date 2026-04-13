@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 export default function HeroSection() {
   return (
@@ -32,13 +33,17 @@ export default function HeroSection() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button className="group flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50">
-                Explore Tools
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="flex items-center justify-center gap-2 border border-purple-500/50 hover:border-purple-400 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-purple-500/10">
-                Read Blog
-              </button>
+              <Link href="/best-tools">
+                <button className="group w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50">
+                  Explore Tools
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </Link>
+              <Link href="/blog">
+                <button className="w-full sm:w-auto flex items-center justify-center gap-2 border border-purple-500/50 hover:border-purple-400 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-purple-500/10">
+                  Read Blog
+                </button>
+              </Link>
             </div>
 
             {/* Stats */}

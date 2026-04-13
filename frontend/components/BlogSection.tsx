@@ -1,79 +1,6 @@
 import { Calendar, ArrowRight, User } from 'lucide-react';
 import Link from 'next/link';
-
-export interface BlogPost {
-  id: string;
-  title: string;
-  excerpt: string;
-  author: string;
-  date: string;
-  category: string;
-  readTime: string;
-  image: string;
-}
-
-export const BLOG_POSTS: BlogPost[] = [
-  {
-    id: '1',
-    title: 'Complete Guide to AI Writing Tools in 2024',
-    excerpt: 'Discover the best AI writing assistants and how to use them effectively for content creation, copywriting, and more.',
-    author: 'Sarah Chen',
-    date: 'Mar 10, 2024',
-    category: 'AI Tools',
-    readTime: '8 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_2_93748434.png'
-  },
-  {
-    id: '2',
-    title: 'Automating Your Workflow: Tools That Save Hours',
-    excerpt: 'Learn how to use automation tools to streamline your daily tasks and boost productivity by 10x.',
-    author: 'Alex Rivera',
-    date: 'Mar 8, 2024',
-    category: 'Automation',
-    readTime: '10 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_1_30bfba9a.png'
-  },
-  {
-    id: '3',
-    title: 'The Developer\'s Toolkit: Essential AI-Powered Tools',
-    excerpt: 'Explore the must-have tools for modern developers, from code completion to debugging and deployment.',
-    author: 'Jordan Lee',
-    date: 'Mar 5, 2024',
-    category: 'Development',
-    readTime: '12 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_2_93748434.png'
-  },
-  {
-    id: '4',
-    title: 'Data Visualization: Tools for Better Decision Making',
-    excerpt: 'Master the art of data visualization with tools that transform complex data into actionable insights.',
-    author: 'Emma Wilson',
-    date: 'Mar 1, 2024',
-    category: 'Analytics',
-    readTime: '9 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_1_30bfba9a.png'
-  },
-  {
-    id: '5',
-    title: 'AI Image Generation: From Concept to Creation',
-    excerpt: 'A comprehensive guide to using AI image generators for design, marketing, and creative projects.',
-    author: 'Marcus Johnson',
-    date: 'Feb 28, 2024',
-    category: 'Design',
-    readTime: '11 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_2_93748434.png'
-  },
-  {
-    id: '6',
-    title: 'Voice Technology: The Future of Audio Tools',
-    excerpt: 'Explore cutting-edge voice synthesis and audio processing tools that are revolutionizing content creation.',
-    author: 'Lisa Park',
-    date: 'Feb 25, 2024',
-    category: 'Audio',
-    readTime: '7 min read',
-    image: 'https://d2xsxph8kpxj0f.cloudfront.net/310419663028842265/6r5AW49xtKsuJEpMfSSZsA/product_hero_1_30bfba9a.png'
-  }
-];
+import { BLOG_POSTS } from '@/lib/blog-data';
 
 export default function BlogSection() {
   return (
@@ -183,10 +110,12 @@ export default function BlogSection() {
 
         {/* View All Button */}
         <div className="text-center mt-12">
-          <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-purple-500/50 text-purple-400 hover:bg-purple-500/10 font-semibold transition-all duration-300">
-            View All Articles
-            <ArrowRight className="w-5 h-5" />
-          </button>
+          <Link href="/blog">
+            <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-purple-500/50 text-purple-400 hover:bg-purple-500/10 font-semibold transition-all duration-300">
+              View All Articles
+              <ArrowRight className="w-5 h-5" />
+            </button>
+          </Link>
         </div>
       </div>
     </section>

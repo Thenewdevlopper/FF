@@ -1,4 +1,6 @@
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
+import Link from 'next/link';
+
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,12 +11,13 @@ export default function Footer() {
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand Column */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
-                <span className="text-white font-bold">TB</span>
-              </div>
-              <span className="font-bold text-lg">ToolBlog</span>
+          <div className="">
+            <div className="flex items-center gap-1">
+                <img
+                  src="/images/find-faster-ai-blog-logo-usa-without-bg.png"
+                  alt="Find Faster Logo"
+                  className="h-[10rem] w-auto max-w-none origin-left transition-transform hover:scale-105 duration-300"
+                />
             </div>
             <p className="text-gray-400 text-sm">
               Your ultimate destination for comparing AI and tech tools, reading in-depth guides, and discovering exclusive deals.
@@ -39,11 +42,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Tools</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-purple-400 transition-colors">AI Writing</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Automation</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Development</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Analytics</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Design</a></li>
+              <li><Link href="/tools?category=AI Tools" className="hover:text-purple-400 transition-colors">AI Writing</Link></li>
+              <li><Link href="/tools?category=Productivity" className="hover:text-purple-400 transition-colors">Automation</Link></li>
+              <li><Link href="/tools?category=Software" className="hover:text-purple-400 transition-colors">Development</Link></li>
+              <li><Link href="/tools?category=Security" className="hover:text-purple-400 transition-colors">Security</Link></li>
+              <li><Link href="/tools?category=Design" className="hover:text-purple-400 transition-colors">Design</Link></li>
             </ul>
           </div>
 
@@ -51,11 +54,10 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Resources</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Guides</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Deals</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Comparisons</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Reviews</a></li>
+              <li><Link href="/blog" className="hover:text-purple-400 transition-colors">Blog</Link></li>
+              <li><Link href="/blog?category=Guides" className="hover:text-purple-400 transition-colors">Guides</Link></li>
+              <li><Link href="/deals" className="hover:text-purple-400 transition-colors">Deals</Link></li>
+              <li><Link href="/best-tools" className="hover:text-purple-400 transition-colors">Tools Battle</Link></li>
             </ul>
           </div>
 
@@ -63,11 +65,8 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Company</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="#" className="hover:text-purple-400 transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Contact</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition-colors">Advertise</a></li>
+              <li><Link href="/privacy-policy" className="hover:text-purple-400 transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms-of-service" className="hover:text-purple-400 transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
@@ -94,11 +93,10 @@ export default function Footer() {
 
         {/* Bottom Footer */}
         <div className="flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
-          <p>&copy; {currentYear} ToolBlog. All rights reserved.</p>
+          <p>&copy; {currentYear} Find Faster. All rights reserved.</p>
           <div className="flex items-center gap-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-purple-400 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-purple-400 transition-colors">Terms</a>
-            <a href="#" className="hover:text-purple-400 transition-colors">Sitemap</a>
+            <Link href="/privacy-policy" className="hover:text-purple-400 transition-colors">Privacy</Link>
+            <Link href="/terms-of-service" className="hover:text-purple-400 transition-colors">Terms</Link>
           </div>
         </div>
       </div>
